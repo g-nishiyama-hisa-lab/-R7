@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movable Map App</title>
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      background: #f0f0f0;
+      font-family: sans-serif;
+    }
+
+    /* ゲーム画面本体 */
+    #game {
+      position: relative;
+      width: 900px;
+      height: 500px;
+      border: 2px solid #444;
+      margin-top: 20px;
+      background: url("map.jpg") no-repeat center/cover;
+    }
+
+    /* 駒（赤い丸） */
+    #player {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      background: red;
+      border-radius: 50%;
+      left: 430px; /* 初期位置（You are here付近に調整してあります） */
+      top: 420px;
+    }
+
+    /* スマホのときの簡易説明 */
+    #info {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div id="game">
+      <div id="player"></div>
+    </div>
+    <div id="info">
+      矢印キーで赤い駒を動かせます。
+    </div>
+  </div>
+
+  <script>
+    const player = document.getElementById("player");
+    let x = 430;
+    let y = 420;
+    const speed = 5;
+
+    // PCの矢印キーで移動
+    window.addEventListener("keydown", (e) => {
+      switch (e.key) {
+        case "ArrowUp":    y -= speed; break;
+        case "ArrowDown":  y += speed; break;
+        case "ArrowLeft":  x -= speed; break;
+        case "ArrowRight": x += speed; break;
+      }
+      player.style.left = x + "px";
+      player.style.top = y + "px";
+    });
+  </script>
+</body>
+</html>
